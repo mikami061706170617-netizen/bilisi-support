@@ -76,6 +76,11 @@ window.LISTINGS = [
    text:{en:"A villa with your own 600 m² vineyard and your own wine label, in Georgia's wine country.",ja:"ワインの里で、600㎡の自分のブドウ畑と自分のラベルのワインを持てるヴィラ。"},
    chips:{en:["Spa · Pools"],ja:["スパ・プール"]}},
   /* ---------- Resale, land, hotel ---------- */
+  {id:"s-vake-84",kind:"resale",city:"tbilisi",lat:41.7095,lng:44.7505,img:"img/realestate/p/vake-living.jpg",gallery:["img/realestate/p/vake-living.jpg","img/realestate/p/vake-collage.jpg"],
+   name:{en:"New designer flat by the Rugby Stadium",ja:"ラグビー場隣の新築デザイナーズ"},area:{en:"Vake (Archi complex)",ja:"ヴァケ（アルキの新築）"},
+   price:{en:"$162,000",ja:"$162,000"},unit:{en:"84.4 m² · 4th floor",ja:"84.4㎡・4階"},pmin:162000,
+   text:{en:"Never lived in. Bedroom + large living room with kitchen, long balcony with city view. Full designer renovation, all furniture and appliances stay. Bank valuation $162,000.",ja:"未入居。寝室＋広いLDK、街を見渡す長いバルコニー。デザイナーズ内装で家具・家電はすべて残ります。銀行評価額$162,000。"},
+   chips:{en:["Never lived in","Fully furnished"],ja:["未入居","家具家電付き"]}},
   {id:"s-chug-house",kind:"resale",city:"tbilisi",lat:41.7108,lng:44.7990,img:"img/realestate/p/chug-living.jpg",gallery:["img/realestate/p/chug-living.jpg","img/realestate/p/chug-kitchen.jpg","img/realestate/p/chug-bed1.jpg","img/realestate/p/chug-bed2.jpg","img/realestate/p/chug-bed3.jpg","img/realestate/p/chug-bath.jpg","img/realestate/p/chug-lounge.jpg","img/realestate/p/chug-station.jpg"],
    name:{en:"House near Station Square, 4 bedrooms",ja:"駅前広場近くの一軒家・寝室4"},area:{en:"Chugureti",ja:"チュグレティ"},
    price:{en:"$170,000",ja:"$170,000"},unit:{en:"168 m² · 8 rooms",ja:"168㎡・8部屋"},pmin:170000,
