@@ -21,7 +21,7 @@ body.hl a{color:inherit}
 body.hl header{position:fixed;top:0;left:0;right:0;z-index:60;border:0!important;background:transparent;transition:background .4s,box-shadow .4s}
 body.hl header>div{max-width:1360px!important;padding:1rem 2rem!important;flex-wrap:nowrap!important}
 body.hl header nav{gap:1.4rem!important;flex-wrap:nowrap!important}
-@media(max-width:1200px){body.hl header nav a:nth-child(-n+3){display:none!important}}
+@media(max-width:1200px){body.hl header nav>a:nth-child(-n+3){display:none!important}}
 body.hl header>div>div:first-child{font-family:var(--hl-mincho)!important;font-weight:500!important;font-size:1.05rem!important;letter-spacing:.18em;color:#fff}
 body.hl header nav a{color:#fff!important;font-weight:400!important;font-size:.82rem;letter-spacing:.12em}
 body.hl header nav a[href="#contact"]{background:transparent!important;border:1px solid rgba(255,255,255,.7);padding:0 1.3rem!important}
@@ -80,3 +80,14 @@ body.hl .fab{background:var(--hl-esp)!important;border:1px solid var(--hl-gold);
 body.hl footer{background:var(--hl-esp);color:var(--hl-stone)}
 @media(max-width:767px){.hl-scroll{display:none}}
 body.hl #line-float{background:var(--hl-esp)!important;border-top:1px solid var(--hl-gold)}
+/* 言語切り替え */
+.hl-lang{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;letter-spacing:.1em;color:#fff}
+.hl-lang b{font-weight:500;border-bottom:1px solid currentColor}
+.hl-lang a{min-height:44px;display:inline-flex;align-items:center;opacity:.75;text-decoration:none}
+body.hl header.hl-solid .hl-lang{color:var(--hl-esp)}
+@media(max-width:900px){body.hl header nav{display:flex!important}body.hl header nav>a{display:none!important}}
+body.hl header nav a,body.hl header>div>div:first-child,.hl-lang{white-space:nowrap}
+body.hl header nav{gap:1.2rem!important}
+@media(max-width:1560px){body.hl header nav>a:nth-child(-n+3){display:none!important}}
+@media(max-width:600px){body.hl header>div{padding:.8rem 1rem!important;gap:.6rem!important}body.hl header>div>div:first-child{font-size:.88rem!important;letter-spacing:.06em}.hl-lang{font-size:.75rem;gap:.25rem}}
+body.hl header .hl-lang a{display:inline-flex!important}
