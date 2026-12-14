@@ -24,6 +24,8 @@ section h2::after{content:"";display:block;width:60px;height:1px;background:var(
 .lang button{background:none;border:0;color:inherit;font:inherit;letter-spacing:.1em;cursor:pointer;min-height:44px;padding:0 .3rem;opacity:.6}
 .lang button[aria-pressed=true]{opacity:1;border-bottom:1px solid currentColor}
 .cta{text-decoration:none;border:1px solid currentColor;padding:.6rem 1.4rem;font-size:.8rem;letter-spacing:.2em}
+.top nav a,.brand,.cta,.lang{white-space:nowrap}
+@media(max-width:1180px){.top nav{display:none}}
 @media(max-width:900px){.top nav,.cta{display:none}.top{padding:.9rem 1.2rem}.lang{margin-left:auto}}
 
 /* ヒーロー：スライド */
