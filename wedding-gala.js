@@ -11,6 +11,6 @@
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&imgs.length>1)setInterval(function(){go((i+1)%imgs.length);},6000);
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
-    document.querySelectorAll('.intro,.plan,.gallery h2,.mosaic img,.why-txt,.team,.faq,.contact-in').forEach(function(el){el.classList.add('rise');io.observe(el);});
+    document.querySelectorAll('.intro,.plan,.gallery h2,.mosaic img,.japan-txt,.why-txt,.team,.faq,.contact-in').forEach(function(el){el.classList.add('rise');io.observe(el);});
   }
 })();
