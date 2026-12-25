@@ -28,7 +28,7 @@
   var budgets={buy:[['all',{en:'Any budget',ja:'予算指定なし'}],['100000',{en:'Up to $100k',ja:'10万ドルまで'}],['300000',{en:'Up to $300k',ja:'30万ドルまで'}],['1000000',{en:'Up to $1M',ja:'100万ドルまで'}],['big',{en:'$1M and above',ja:'100万ドル以上'}]],
                rent:[['all',{en:'Any budget',ja:'予算指定なし'}],['500',{en:'Up to $500',ja:'$500まで'}],['800',{en:'Up to $800',ja:'$800まで'}],['1500',{en:'Up to $1,500',ja:'$1,500まで'}],['big',{en:'$1,500 and above',ja:'$1,500以上'}]]};
   function tx(v,l){return typeof v==='string'?v:(v&&v[l])||''}
-  function wa(item,l){var name=tx(item.name,'en');return 'https://wa.me/819087080598?text='+encodeURIComponent('Hello Kyohei, I am interested in: '+name+' ('+tx(item.area,'en')+')')}
+  function wa(item,l){var name=tx(item.name,'en');return 'https://wa.me/'+(item.wa||'819087080598')+'?text='+encodeURIComponent('Hello Kyohei, I am interested in: '+name+' ('+tx(item.area,'en')+')')}
   function match(i){
     if(state.kind==='rent'?i.kind!=='rent':i.kind==='rent')return false;
     if(state.city!=='all'&&i.city!==state.city)return false;
@@ -41,7 +41,7 @@
     s.value=budgets[state.kind==='rent'?'rent':'buy'].some(function(o){return o[0]===cur})?cur:'all';state.budget=s.value;
   }
   function render(){
-    var l=window.estateLang(),t=T[l],items=L.filter(match);
+    var l=window.estateLang(),t=T[l],items=L.filter(function(i){return !i.hide&&match(i)});
     document.getElementById('count').textContent=t.count(items.length);
     list.innerHTML='';
     if(!items.length){list.innerHTML='<div class="empty">'+t.none+'</div>'}
@@ -51,7 +51,7 @@
       var ph=i.img?'<div class="arch"><img src="'+i.img+'" alt="'+tx(i.name,l)+'" loading="lazy"></div>'
                   :'<div class="arch noimg">'+tx(i.area,l)+'<br><small style="font-family:var(--sans);font-size:.75rem;opacity:.8">'+t.photos+'</small></div>';
       var g=i.gallery||[];
-      a.innerHTML='<div class="ph">'+ph+'<span class="tag '+(i.kind==='rent'?'rent':'')+'">'+t[i.kind]+'</span>'+(g.length>1?'<button type="button" class="pcount" data-g="'+i.id+'">'+t.pics(g.length)+'</button>':'')+'</div>'+
+      a.innerHTML='<div class="ph">'+ph+'<span class="tag '+(i.kind==='rent'?'rent':'')+(i.sold?' sold':'')+'">'+(i.sold?(l==='ja'?'決まりました':'Taken'):t[i.kind])+'</span>'+(g.length>1?'<button type="button" class="pcount" data-g="'+i.id+'">'+t.pics(g.length)+'</button>':'')+'</div>'+
         '<div class="b"><span class="where">'+tx(i.area,l)+'</span><span class="h-m">'+tx(i.name,l)+'</span>'+
         '<span class="price">'+tx(i.price,l)+'<small>'+tx(i.unit,l)+'</small></span><p>'+tx(i.text,l)+'</p>'+
         '<span class="chips">'+(i.chips?i.chips[l]:[]).map(function(c){return '<span>'+c+'</span>'}).join('')+'</span>'+
