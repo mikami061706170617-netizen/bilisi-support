@@ -148,6 +148,12 @@ window.LISTINGS = [
    price:{en:"$85,000",ja:"$85,000"},unit:{en:"53.7 m²",ja:"53.7㎡"},pmin:85000,
    text:{en:"Sold by the owner, ready to move in.",ja:"持ち主から直接、すぐ住める部屋。"},
    chips:{en:["Owner direct"],ja:["持ち主直売"]}},
+  /* ---- Rentals wanted by foreign tenants. Flags: hide:true = not shown yet; sold:true = shows "Taken"; wa = WhatsApp number override ---- */
+  {id:"r-lort-85",kind:"rent",city:"tbilisi",lat:41.7275,lng:44.7585,img:"",wa:"995555320529",
+   name:{en:"3-room apartment, 85 m² (2 bedrooms)",ja:"3部屋・寝室2・85㎡"},area:{en:"Saburtalo · near City Mall",ja:"サブルタロ・シティモール近く"},
+   price:{en:"$900",ja:"$900"},unit:{en:"/ month · 85 m²",ja:"/月・85㎡"},pmin:900,
+   text:{en:"Furnished, 5th floor of a 7-floor building (2009), elevator, balcony and separate storage room, central heating, 2 A/C. City Mall about 5 min on foot, Delisi metro about 10 min. Direct from the owner, 12-month lease, utilities extra. We have not seen it ourselves yet, so the real condition is clear at the viewing. Photos coming.",ja:"家具つき、2009年築7階建ての5階、エレベーター・バルコニー・別の物置、セントラルヒーティング、エアコン2台。City Mall徒歩約5分、Delisi駅徒歩約10分。持ち主直、12か月契約、光熱費別。私たちもまだ見ていないので、実際の状態は内見の時に分かります。写真は準備中です。"},
+   chips:{en:["Owner direct","Furnished","12 months"],ja:["持ち主直","家具つき","12か月契約"]}},
   {id:"r-marj",kind:"rent",city:"tbilisi",lat:41.7108,lng:44.7966,img:"img/realestate/p/r-marj-1.jpg",gallery:["img/realestate/p/r-marj-1.jpg", "img/realestate/p/r-marj-2.jpg", "img/realestate/p/r-marj-3.jpg", "img/realestate/p/r-marj-4.jpg", "img/realestate/p/r-marj-5.jpg", "img/realestate/p/r-marj-6.jpg", "img/realestate/p/r-marj-7.jpg", "img/realestate/p/r-marj-8.jpg", "img/realestate/p/r-marj-9.jpg"],
    name:{en:"2-bedroom",ja:"2LDK"},area:{en:"Marjanishvili",ja:"マルジャニシヴィリ"},
    price:{en:"$650",ja:"$650"},unit:{en:"/ month · 60 m²",ja:"/月・60㎡"},pmin:650,
