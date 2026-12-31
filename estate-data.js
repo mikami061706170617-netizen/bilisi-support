@@ -76,6 +76,11 @@ window.LISTINGS = [
    text:{en:"A villa with your own 600 m² vineyard and your own wine label, in Georgia's wine country.",ja:"ワインの里で、600㎡の自分のブドウ畑と自分のラベルのワインを持てるヴィラ。"},
    chips:{en:["Spa · Pools"],ja:["スパ・プール"]}},
   /* ---------- Resale, land, hotel ---------- */
+  {id:"s-hr14-45",kind:"resale",city:"tbilisi",lat:41.7270,lng:44.7640,img:"img/realestate/p/s-hr14-1.jpg",gallery:["img/realestate/p/s-hr14-1.jpg","img/realestate/p/s-hr14-2.jpg","img/realestate/p/s-hr14-3.jpg","img/realestate/p/s-hr14-4.jpg","img/realestate/p/s-hr14-5.jpg","img/realestate/p/s-hr14-6.jpg","img/realestate/p/s-hr14-7.jpg"],wa:"995555320529",
+   name:{en:"Furnished 45 m² flat on the 14th floor",ja:"14階の家具つき45㎡"},area:{en:"Saburtalo · high-rise, about a 10-minute walk to the metro",ja:"サブルタロ・地下鉄まで歩いて約10分の高層マンション"},
+   price:{en:"Price on request",ja:"価格はお問い合わせください"},unit:{en:"45 m² · 14th floor",ja:"45㎡・14階"},pmin:0,
+   text:{en:"Furnished and fully finished inside, on the 14th floor. Open living room with a kitchen and dining table, and a bedroom with a double bed. The bedroom is separated by a wooden partition, not a wall.",ja:"14階、家具つきで内装は仕上がっています。キッチンとダイニングテーブルのある広いリビングと、ダブルベッドの寝室。寝室は壁ではなく、木の間仕切りで分けられています。"},
+   chips:{en:["14th floor","Furnished","Interior finished"],ja:["14階","家具つき","内装済み"]}},
   {id:"s-dd-garage-50",kind:"resale",city:"tbilisi",lat:41.7905,lng:44.7585,img:"img/realestate/p/g-dd50-1.jpg",gallery:["img/realestate/p/g-dd50-1.jpg","img/realestate/p/g-dd50-2.jpg","img/realestate/p/g-dd50-3.jpg","img/realestate/p/g-dd50-4.jpg","img/realestate/p/g-dd50-5.jpg","img/realestate/p/g-dd50-6.jpg","img/realestate/p/g-dd50-7.jpg"],wa:"995555320529",
    name:{en:"Renovated garage with basement, 50 m²",ja:"改装済みの車庫（地下室つき）50㎡"},area:{en:"Didi Digomi",ja:"ディディ・ディゴミ"},
    price:{en:"about $38,000",ja:"約$38,000"},unit:{en:"50 m²",ja:"50㎡"},pmin:38000,
