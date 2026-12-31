@@ -51,7 +51,7 @@
       var ph=i.img?'<div class="arch"><img src="'+i.img+'" alt="'+tx(i.name,l)+'" loading="lazy"></div>'
                   :'<div class="arch noimg">'+tx(i.area,l)+'<br><small style="font-family:var(--sans);font-size:.75rem;opacity:.8">'+t.photos+'</small></div>';
       var g=i.gallery||[];
-      a.innerHTML='<div class="ph">'+ph+'<span class="tag '+(i.kind==='rent'?'rent':'')+(i.sold?' sold':'')+'">'+(i.sold?(l==='ja'?'決まりました':'Taken'):t[i.kind])+'</span>'+(g.length>1?'<button type="button" class="pcount" data-g="'+i.id+'">'+t.pics(g.length)+'</button>':'')+(i.cap?'<span class="cap">'+tx(i.cap,l)+'</span>':'')+'</div>'+
+      a.innerHTML='<div class="ph">'+ph+'<span class="tag '+(i.kind==='rent'?'rent':'')+(i.sold?' sold':'')+'">'+(i.sold?(l==='ja'?'決まりました':'Taken'):t[i.kind])+'</span>'+(g.length>1?'<button type="button" class="pcount" data-g="'+i.id+'">'+t.pics(g.length)+'</button>':'')+'</div>'+(i.cap?'<span class="cap">'+tx(i.cap,l)+'</span>':'')+
         '<div class="b"><span class="where">'+tx(i.area,l)+'</span><span class="h-m">'+tx(i.name,l)+'</span>'+
         '<span class="price">'+tx(i.price,l)+'<small>'+tx(i.unit,l)+'</small></span><p>'+tx(i.text,l)+'</p>'+
         '<span class="chips">'+(i.chips?i.chips[l]:[]).map(function(c){return '<span>'+c+'</span>'}).join('')+'</span>'+
