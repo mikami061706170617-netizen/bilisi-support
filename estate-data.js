@@ -4,6 +4,16 @@
    Update prices here; everything else on the page reads from this list. */
 window.LISTINGS = [
   /* ---------- New developments (Tbilisi) ---------- */
+  {id:"n-vs-1br",kind:"new",city:"tbilisi",lat:41.7185,lng:44.759,img:"img/realestate/p/n1-1.jpg",gallery:["img/realestate/p/n1-1.jpg","img/realestate/p/n1-2.jpg","img/realestate/p/n1-3.jpg","img/realestate/p/n1-4.jpg","img/realestate/p/n1-5.jpg","img/realestate/p/n1-6.jpg"],wa:"995555320529",cap:{en:"Developer's renderings (CG), not photos of the flat. Under construction, handover planned for September 2028.",ja:"開発会社の完成予想図（CG）です。実際の部屋の写真ではありません。建設中、2028年9月引き渡し予定。"},
+   name:{en:"New 1-bedroom between Vake and Saburtalo",ja:"ヴァケとサブルタロの間の新築1寝室"},area:{en:"Between Vake and Saburtalo",ja:"ヴァケとサブルタロの間"},
+   price:{en:"from about $97,700",ja:"約$97,700から"},unit:{en:"49–50 m² · ground floor",ja:"49〜50㎡・1階"},pmin:97700,
+   text:{en:"Park-side low-rise community with 90,000 m² of green space, a bike path, sports courts and a playground. Under construction, handover planned for September 2028. Delivered without interior finishing: you choose the kitchen, bathroom and flooring yourself (cost not included). Message us for the plan and for availability.",ja:"公園と緑が9万㎡、自転車道・運動場・遊び場のある低層の住宅地。建設中で、引き渡しは2028年9月予定です。内装前の引き渡しです。台所・浴室・床はご自分で選びます（費用は別）。図面と空きはお問い合わせください。"},
+   chips:{en:["Under construction","Handover Sep 2028","Unfinished interior"],ja:["建設中","2028年9月引き渡し予定","内装前の引き渡し"]}},
+  {id:"n-vs-2br",kind:"new",city:"tbilisi",lat:41.7192,lng:44.76,img:"img/realestate/p/n2-1.jpg",gallery:["img/realestate/p/n2-1.jpg","img/realestate/p/n2-2.jpg","img/realestate/p/n2-3.jpg","img/realestate/p/n2-4.jpg","img/realestate/p/n2-5.jpg","img/realestate/p/n2-6.jpg"],wa:"995555320529",cap:{en:"Developer's renderings (CG), not photos of the flat. Under construction, handover planned for September 2028.",ja:"開発会社の完成予想図（CG）です。実際の部屋の写真ではありません。建設中、2028年9月引き渡し予定。"},
+   name:{en:"New 2-bedroom between Vake and Saburtalo",ja:"ヴァケとサブルタロの間の新築2寝室"},area:{en:"Between Vake and Saburtalo",ja:"ヴァケとサブルタロの間"},
+   price:{en:"from about $147,700",ja:"約$147,700から"},unit:{en:"73–78 m² · floors 2–7",ja:"73〜78㎡・2〜7階"},pmin:147700,
+   text:{en:"A green low-rise community in a quiet park setting, with sports courts and bike paths. Suited to families or sharing. Under construction, handover planned for September 2028. Delivered without interior finishing: you choose the kitchen, bathroom and flooring yourself (cost not included). Message us for plans and for availability.",ja:"静かな公園のような緑の多い低層の住宅地で、運動場と自転車道があります。家族やルームシェア向き。建設中で2028年9月引き渡し予定。内装前の引き渡しです。台所・浴室・床はご自分で選びます（費用は別）。図面と空きはお問い合わせください。"},
+   chips:{en:["Under construction","Handover Sep 2028","Unfinished interior"],ja:["建設中","2028年9月引き渡し予定","内装前の引き渡し"]}},
   {id:"kostava49",kind:"new",city:"tbilisi",lat:41.7046,lng:44.7881,img:"img/realestate/k49/facade.jpg",gallery:["img/realestate/k49/facade.jpg", "img/realestate/p/k49-pliving.jpg", "img/realestate/p/k49-terrace1.jpg", "img/realestate/p/k49-spa5.jpg", "img/realestate/k49/library.jpg", "img/realestate/p/k49-kitchen.jpg", "img/realestate/p/k49-lobby.jpg", "img/realestate/k49/club.jpg"],link:"kostava49.html",
    name:"Kostava 49",area:{en:"Vera · Mtatsminda",ja:"ヴェラ・ムタツミンダ"},
    price:{en:"from $4,300",ja:"$4,300〜"},unit:{en:"/ m²",ja:"/㎡"},pmin:400000,

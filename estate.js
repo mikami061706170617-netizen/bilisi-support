@@ -51,7 +51,7 @@
       var ph=i.img?'<div class="arch"><img src="'+i.img+'" alt="'+tx(i.name,l)+'" loading="lazy"></div>'
                   :'<div class="arch noimg">'+tx(i.area,l)+'<br><small style="font-family:var(--sans);font-size:.75rem;opacity:.8">'+t.photos+'</small></div>';
       var g=i.gallery||[];
-      a.innerHTML='<div class="ph">'+ph+'<span class="tag '+(i.kind==='rent'?'rent':'')+(i.sold?' sold':'')+'">'+(i.sold?(l==='ja'?'決まりました':'Taken'):t[i.kind])+'</span>'+(g.length>1?'<button type="button" class="pcount" data-g="'+i.id+'">'+t.pics(g.length)+'</button>':'')+'</div>'+
+      a.innerHTML='<div class="ph">'+ph+'<span class="tag '+(i.kind==='rent'?'rent':'')+(i.sold?' sold':'')+'">'+(i.sold?(l==='ja'?'決まりました':'Taken'):t[i.kind])+'</span>'+(g.length>1?'<button type="button" class="pcount" data-g="'+i.id+'">'+t.pics(g.length)+'</button>':'')+'</div>'+(i.cap?'<span class="cap">'+tx(i.cap,l)+'</span>':'')+
         '<div class="b"><span class="where">'+tx(i.area,l)+'</span><span class="h-m">'+tx(i.name,l)+'</span>'+
         '<span class="price">'+tx(i.price,l)+'<small>'+tx(i.unit,l)+'</small></span><p>'+tx(i.text,l)+'</p>'+
         '<span class="chips">'+(i.chips?i.chips[l]:[]).map(function(c){return '<span>'+c+'</span>'}).join('')+'</span>'+
@@ -79,12 +79,12 @@
     });
     if(pts.length){map.fitBounds(pts,{padding:[30,30],maxZoom:13})}else{map.setView([41.72,44.78],11)}
   }
-  var box=null,cur=[],ix=0;
-  function show(){box.querySelector('img').src=cur[ix];box.querySelector('.n').textContent=(ix+1)+' / '+cur.length}
+  var box=null,cur=[],ix=0,curCap='';
+  function show(){box.querySelector('img').src=cur[ix];box.querySelector('.c').textContent=curCap;box.querySelector('.n').textContent=(ix+1)+' / '+cur.length}
   function openBox(id){
-    var it=L.filter(function(x){return x.id===id})[0];if(!it||!it.gallery)return;cur=it.gallery;ix=0;
+    var it=L.filter(function(x){return x.id===id})[0];if(!it||!it.gallery)return;cur=it.gallery;ix=0;curCap=it.cap?tx(it.cap,window.estateLang()):'';
     if(!box){box=document.createElement('div');box.className='lbox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
-      box.innerHTML='<button type="button" class="x" aria-label="Close">×</button><button type="button" class="pv" aria-label="Previous">‹</button><img alt=""><button type="button" class="nx" aria-label="Next">›</button><span class="n"></span>';
+      box.innerHTML='<button type="button" class="x" aria-label="Close">×</button><button type="button" class="pv" aria-label="Previous">‹</button><img alt=""><button type="button" class="nx" aria-label="Next">›</button><span class="c"></span><span class="n"></span>';
       document.body.appendChild(box);
       box.addEventListener('click',function(e){
         if(e.target.classList.contains('nx')){ix=(ix+1)%cur.length;show()}
