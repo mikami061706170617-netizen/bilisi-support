@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>確認待ち（三上さん用）</title>
+<style>
+body{margin:0;background:#F4F2EE;font-family:system-ui,"Hiragino Sans",sans-serif;color:#1B1714;line-height:1.55}
+header{background:#2E1F17;color:#FBFAF7;padding:14px 16px;font-size:18px}main{max-width:520px;margin:0 auto;padding:12px}
+h2{font-size:16px;margin:18px 0 6px}.c{background:#fff;border:1px solid #DDD6CC;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
+.ph{display:flex;gap:4px;overflow-x:auto;margin:6px 0}.ph img{height:90px;border-radius:6px}
+button{border:0;border-radius:999px;padding:9px 14px;font:600 14px system-ui;background:#B7814A;color:#fff;margin:4px 4px 0 0}button.g{background:#fff;color:#1B1714;border:1px solid #DDD6CC}
+.w{background:#fdecea;color:#8a1f14;border-radius:8px;padding:6px 8px;margin:6px 0;font-size:13px}.o{background:#e8f3e8;color:#1d5a1d;border-radius:8px;padding:6px 8px;margin:6px 0;font-size:13px}
+input{width:100%;padding:10px;border:1px solid #DDD6CC;border-radius:8px;font:16px system-ui}.link{word-break:break-all;background:#fff3cd;padding:8px;border-radius:8px}
+</style></head><body><header>確認待ち</header><main id="m"></main>
+<script>
+const API=(window.PARTNER_API||"https://kyohei-partner-api.REPLACE.workers.dev");
+let key=localStorage.akey||"";
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+async function call(p,o={}){const r=await fetch(API+p,{...o,headers:{"X-Admin-Key":key,"Content-Type":"application/json"}});const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error),{status:r.status,j});return j}
+async function post(p,b){return call(p,{method:"POST",body:JSON.stringify(b||{})})}
+async function load(){const m=document.getElementById("m");m.innerHTML="";
+ if(!key){const i=E("input");i.type="password";i.placeholder="管理用の合言葉";const b=E("button","","入る");b.onclick=()=>{key=i.value;localStorage.akey=key;load()};m.append(i,b);return}
+ let q;try{q=await call("/api/admin/queue")}catch(e){localStorage.akey="";key="";m.append(E("div","w","合言葉が違います"));const b=E("button","","やり直す");b.onclick=load;m.append(b);return}
+ m.append(E("h2","","新しい登録（"+q.agents.length+"）"));
+ q.agents.forEach(a=>{const c=E("div","c",a.name+"　"+a.phone+"　（同意 "+(a.consent_at||"").slice(0,16)+"、"+a.terms+"）");const b=E("button","","承認してリンクを作る");b.onclick=async()=>{const r=await post("/api/admin/agents/"+a.id+"/approve");c.append(E("div","link",r.link),E("div","","↑ この1回だけ表示。WhatsAppで本人に送る"))};c.append(b);m.append(c)});
+ m.append(E("h2","","投稿（"+q.listings.length+"）"));
+ q.listings.forEach(l=>{const c=E("div","c",l.kind+" / "+l.district+" / "+l.price+" "+l.currency+" / "+l.area+"㎡ / 寝室"+l.bedrooms+" / "+(l.kitchen||""));
+  c.append(E("div","","地籍コード "+l.cadastral+" ／ 送信者 "+l.agent_name+" "+l.agent_phone));
+  const ph=E("div","ph");l.photos.forEach(u=>{const i=new Image();i.src=API+u;ph.append(i)});c.append(ph,E("div","",l.note||""));
+  c.append(E("div",l.photos.length>=6?"o":"w","写真 "+l.photos.length+"枚"));
+  if(l.flagged)c.append(E("div","w","国籍などで断る書き方の疑い："+l.flag_words));
+  if(l.admin_note)c.append(E("div","w",l.admin_note));
+  const ok=E("button","","公開");ok.onclick=async()=>{try{await post("/api/admin/listings/"+l.id+"/approve");load()}catch(e){if(e.status===409)alert("国籍などの疑いがあります。直してもらってください");}};
+  const ng=E("button","g","直してもらう");ng.onclick=async()=>{const n=prompt("理由（業者さんに見えます）");if(n!=null){await post("/api/admin/listings/"+l.id+"/reject",{note:n});load()}};
+  c.append(ok,ng);m.append(c)});
+ m.append(E("h2","","売れた報告（"+q.closures.length+"）"));
+ q.closures.forEach(x=>{const c=E("div","c","投稿 K"+x.listing_id+"　"+x.closed_on+"　最終 "+x.final_price+"　業者の手数料 "+x.commission+"　うちの分 "+x.fee_due+"　["+x.status+"]");c.append(E("div","","地籍コード "+x.cadastral+"（登記簿の写しで持ち主の変更を確認）"));
+  [["verified","確認した"],["invoiced","請求した"],["paid","入金された"]].forEach(([s,t])=>{const b=E("button","g",t);b.onclick=async()=>{await post("/api/admin/closures/"+x.id+"/"+s);load()};c.append(b)});m.append(c)});
+}
+load();
+</script></body></html>

@@ -1,0 +1,21 @@
+name = "kyohei-partner-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOW_ORIGIN = "https://tbilisi.omeletrice.com"
+SITE = "https://tbilisi.omeletrice.com"
+FEE_PERCENT = "30"
+TERMS_VERSION = "v1-2027-01"
+
+# Fill in after: wrangler d1 create kyohei-partners ; wrangler r2 bucket create kyohei-partner-photos
+[[d1_databases]]
+binding = "DB"
+database_name = "kyohei-partners"
+database_id = "REPLACE_AFTER_CREATE"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "kyohei-partner-photos"
+
+# Secret (never commit): wrangler secret put ADMIN_KEY

@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner listings | Kyohei Estates</title>
+<meta name="description" content="Flats and houses in Georgia from trusted local partners. Photos, price, district and size. Message us to arrange a viewing.">
+<link rel="stylesheet" href="estate.css?v=3">
+<style>.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding:24px 0}.pc{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.pc img{width:100%;height:190px;object-fit:cover}.pc .b{padding:12px 14px;font-size:.95rem}.pc .pr{font-family:var(--serif);font-size:1.5rem}.pc a.w{display:block;text-align:center;background:var(--wa);color:#fff;border-radius:999px;padding:10px;text-decoration:none;margin-top:10px}.ts{display:flex;gap:6px;overflow-x:auto}.ts img{height:54px;width:80px;flex:none;border-radius:6px}.cn{color:var(--mist);font-size:.82rem}</style></head>
+<body><header class="bar"><div class="in"><a class="brand" href="/realestate.html">Kyohei Estates<small>Tbilisi · Georgia</small></a></div></header>
+<main class="in"><h1 style="font-family:var(--serif);font-weight:500">Partner listings</h1>
+<p class="cn">Photos come from the people who list the property. We have not seen them ourselves, so the real condition is clear at a viewing. / 写真は掲載元から預かったものです。私たちもまだ見ていないので、実際の状態は内見の時に分かります。</p>
+<div class="pl" id="pl"></div><p id="empty" class="cn" hidden>New listings will appear here soon.</p></main>
+<script>
+const API=(window.PARTNER_API||"https://kyohei-partner-api.REPLACE.workers.dev");
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+fetch(API+"/api/public").then(r=>r.json()).then(a=>{const g=document.getElementById("pl");if(!a.length)document.getElementById("empty").hidden=false;
+a.forEach(x=>{const c=E("div","pc");const im=new Image();im.src=API+x.photos[0];im.alt="";im.loading="lazy";const b=E("div","b");
+b.append(E("div","cn",(x.kind==="rent"?"For rent":"For sale")+" · "+x.district),E("div","pr",(x.currency==="USD"?"$":"")+Number(x.price).toLocaleString()+(x.currency==="GEL"?" ₾":"")+(x.kind==="rent"?" / month":"")),E("div","",x.bedrooms+" bed · "+x.area+" m²"+(x.kitchen?" · "+x.kitchen:"")),E("div","",x.note||""));
+const t=E("div","ts");x.photos.slice(1,6).forEach(u=>{const i=new Image();i.src=API+u;i.loading="lazy";t.append(i)});b.append(t);
+const w=E("a","w","Ask about this on WhatsApp");w.href="https://wa.me/819087080598?text="+encodeURIComponent("Hello Kyohei, I'm interested in listing "+x.code);w.onclick=()=>fetch(API+"/api/event",{method:"POST",body:JSON.stringify({code:x.code,type:"enquiry"})});b.append(w);c.append(im,b);g.append(c);
+fetch(API+"/api/event",{method:"POST",body:JSON.stringify({code:x.code,type:"view"})})})}).catch(()=>{document.getElementById("empty").hidden=false});
+</script></body></html>
